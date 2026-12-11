@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeForce NOW Storage Stock — Global & Japan Sniper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #eef2f6;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --card-bg: linear-gradient(145deg, #f8fafc, #e6ecf2);
+      --card-shadow: 7px 7px 16px #cfd8e3, -7px -7px 16px #ffffff;
+      --card-border: rgba(255, 255, 255, 0.75);
+      --inset-bg: #e9eff5;
+      --inset-shadow: inset 3px 3px 7px #cbd5e1, inset -3px -3px 7px #ffffff;
+      --pill-bg: #f1f5f9;
+      --pill-shadow: 4px 4px 9px #d2dbe6, -4px -4px 9px #ffffff;
+      --pill-border: rgba(255, 255, 255, 0.8);
+      --pill-text: #334155;
+      --btn-active-bg: #dde5ee;
+      --btn-active-shadow: inset 3px 3px 6px #bcc7d4, inset -3px -3px 6px #ffffff;
+      --badge-neutral-bg: rgba(226, 232, 240, 0.85);
+      --badge-neutral-text: #334155;
+      --nvidia-green: #76b900;
+      --nvidia-green-dark: #5a9100;
+    }
+
+    html.dark {
+      --bg-base: #0d1117;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --card-bg: linear-gradient(145deg, #161d27, #121720);
+      --card-shadow: 6px 6px 16px #070a0e, -4px -4px 12px #1d2634;
+      --card-border: rgba(255, 255, 255, 0.07);
+      --inset-bg: #0f141c;
+      --inset-shadow: inset 3px 3px 7px #070a0e, inset -2px -2px 6px #1c2432;
+      --pill-bg: #18202c;
+      --pill-shadow: 3px 3px 8px #070a0e, -2px -2px 6px #202a3a;
+      --pill-border: rgba(255, 255, 255, 0.08);
+      --pill-text: #e2e8f0;
+      --btn-active-bg: #10161f;
+      --btn-active-shadow: inset 3px 3px 6px #070a0e, inset -2px -2px 5px #1e2736;
+      --badge-neutral-bg: rgba(30, 41, 59, 0.9);
+      --badge-neutral-text: #cbd5e1;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .neu-card {
+      background: var(--card-bg);
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--card-border);
+      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .neu-inset {
+      background: var(--inset-bg);
+      box-shadow: var(--inset-shadow);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .neu-pill {
+      background: var(--pill-bg);
+      box-shadow: var(--pill-shadow);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      transition: all 0.18s ease;
+    }
+
+    .neu-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .neu-pill-active {
+      background: linear-gradient(135deg, #76b900, #5a9100);
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(118, 185, 0, 0.35), inset 1px 1px 2px rgba(255, 255, 255, 0.4);
+      border-color: transparent;
+    }
+
+    .neu-btn-active {
+      background: var(--btn-active-bg);
+      box-shadow: var(--btn-active-shadow);
+    }
+
+    .badge-neutral {
+      background: var(--badge-neutral-bg);
+      color: var(--badge-neutral-text);
+    }
+
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-secondary { color: var(--text-secondary); }
+    .text-theme-muted { color: var(--text-muted); }
+
+    .nvidia-btn {
+      background: linear-gradient(180deg, #82cc00 0%, #68a400 100%);
+      box-shadow: 0 5px 14px rgba(118, 185, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .nvidia-btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(118, 185, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .nvidia-btn:active {
+      transform: translateY(0);
+    }
+
+    @keyframes spinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .rotate-360 {
+      animation: spinOnce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    .live-pulse {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes slideInToast {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .toast-enter {
+      animation: slideInToast 0.25s ease-out forwards;
+    }
+  </style>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('gfn_sniper_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#76b900] selection:text-white py-5 px-3 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto space-y-5">
+
+    <!-- TOP HEADER BAR -->
+    <header class="neu-card rounded-3xl p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Left: Brand & Origin Meta -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl neu-card flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7 text-[#76b900]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="6" rx="2"></rect>
+              <rect x="3" y="14" width="18" height="6" rx="2"></rect>
+              <circle cx="7.5" cy="7" r="1" fill="currentColor"></circle>
+              <circle cx="7.5" cy="17" r="1" fill="currentColor"></circle>
+              <path d="M14 7h4"></path>
+              <path d="M14 17h4"></path>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-theme-primary">
+                GeForce NOW Storage Stock
+              </h1>
+              <span id="api-source-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide bg-emerald-500/15 text-[#68a400] dark:text-[#8ce000] border border-[#76b900]/30">
+                <span id="api-source-dot" class="w-2 h-2 rounded-full bg-[#76b900] live-pulse"></span>
+                <span id="api-source-text">CONNECTING API...</span>
+              </span>
+            </div>
+
+            <div class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm text-theme-secondary">
+              <span class="inline-flex items-center gap-1 font-medium">
+                <svg class="w-3.5 h-3.5 text-[#76b900]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <label for="origin-select" class="sr-only">User Location Origin</label>
+                <select id="origin-select" class="bg-transparent font-semibold text-theme-primary focus:outline-none focus:ring-2 focus:ring-[#76b900]/40 rounded-lg px-1 py-0.5 cursor-pointer">
+                  <option value="PH" class="text-slate-900" selected>Philippines (Asia-Pacific)</option>
+                  <option value="JP" class="text-slate-900">Japan (Asia-Pacific)</option>
+                  <option value="SG" class="text-slate-900">Singapore (Asia-Pacific)</option>
+                  <option value="KR" class="text-slate-900">South Korea (Asia-Pacific)</option>
+                  <option value="IN" class="text-slate-900">India (Asia-Pacific)</option>
+                  <option value="AU" class="text-slate-900">Australia (Oceania)</option>
+                  <option value="US-W" class="text-slate-900">United States — West (North America)</option>
+                  <option value="US-E" class="text-slate-900">United States — East (North America)</option>
+                  <option value="UK" class="text-slate-900">United Kingdom (Europe)</option>
+                  <option value="EU" class="text-slate-900">Germany / Central EU (Europe)</option>
+                  <option value="BR" class="text-slate-900">Brazil (South America)</option>
+                </select>
+              </span>
+              <span class="text-theme-muted">•</span>
+              <span id="last-updated-text" class="text-theme-muted font-medium">
+                Updated --:--:-- --
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Theme Toggle, Auto-Refresh Pill & Refresh Button -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            onclick="toggleTheme()"
+            class="neu-pill px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5 text-xs sm:text-sm font-bold cursor-pointer select-none"
+            title="Switch between Light Mode and Dark Mode"
+            aria-label="Toggle color theme"
+          >
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">Dark</span>
+          </button>
+
+          <button
+            id="auto-refresh-btn"
+            type="button"
+            onclick="toggleAutoRefresh()"
+            class="neu-pill px-3.5 py-2.5 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer select-none"
+            title="Toggle automatic polling countdown"
+          >
+            <span id="auto-refresh-dot" class="w-2.5 h-2.5 rounded-full bg-[#76b900]"></span>
+            <span>Auto: <span id="auto-refresh-status" class="text-[#68a400] dark:text-[#8ce000] font-bold">ON</span></span>
+            <span id="countdown-badge" class="px-2 py-0.5 rounded-lg neu-inset text-xs font-mono-code font-bold text-theme-primary">
+              30s
+            </span>
+          </button>
+
+          <button
+            id="manual-refresh-btn"
+            type="button"
+            onclick="triggerManualRefresh()"
+            class="nvidia-btn px-4 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer select-none"
+          >
+            <svg id="refresh-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SUMMARY KPI STRIP -->
+    <section aria-label="Stock Summary KPIs" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="neu-card rounded-2xl p-4 sm:p-5 flex items-end justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-theme-muted">MONITORED GFN ZONES</p>
+          <p id="kpi-total" class="text-3xl sm:text-4xl font-extrabold text-theme-primary mt-1 tabular-nums">0</p>
+        </div>
+        <span class="text-xs font-semibold badge-neutral px-2.5 py-1 rounded-xl">200GB • 500GB • 1TB</span>
+      </div>
+
+      <div class="neu-card rounded-2xl p-4 sm:p-5 flex items-end justify-between">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#76b900]"></span>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#5a9100] dark:text-[#8ce000]">STORAGE IN STOCK</p>
+          </div>
+          <p id="kpi-available" class="text-3xl sm:text-4xl font-extrabold text-[#5a9100] dark:text-[#8ce000] mt-1 tabular-nums">0</p>
+        </div>
+        <span class="text-xs font-semibold text-[#5a9100] dark:text-[#8ce000] bg-emerald-500/15 px-2.5 py-1 rounded-xl">Available Now</span>
+      </div>
+
+      <div class="neu-card rounded-2xl p-4 sm:p-5 flex items-end justify-between">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">SOLD OUT / FULL</p>
+          </div>
+          <p id="kpi-oos" class="text-3xl sm:text-4xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 tabular-nums">0</p>
+        </div>
+        <span class="text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/15 px-2.5 py-1 rounded-xl">At Capacity</span>
+      </div>
+    </section>
+
+    <!-- LIVE TELEMETRY & INCIDENT BANNER -->
+    <div id="telemetry-banner" class="neu-card rounded-2xl px-4 py-3 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-l-4 border-l-[#76b900]">
+      <div class="flex items-center gap-2 text-theme-secondary">
+        <span class="font-extrabold text-theme-primary">Telemetry Source:</span>
+        <span id="telemetry-status-detail">Fetching live zone statuses from status.geforcenow.com & probing regional edge RTT...</span>
+      </div>
+      <span id="probe-progress-badge" class="font-mono-code font-bold text-[11px] px-2.5 py-0.5 rounded-lg badge-neutral self-start sm:self-auto">
+        RTT Probe: Ready
+      </span>
+    </div>
+
+    <!-- FILTER & SEARCH CONTROLS -->
+    <section aria-label="Filter and Search Controls" class="neu-card rounded-3xl p-4 sm:p-5 space-y-4">
+      <!-- Region Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="pill-all-servers"
+          type="button"
+          onclick="setRegionFilter('ALL')"
+          class="neu-pill neu-pill-active px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          All NVIDIA Servers (<span id="count-all-pill">0</span>)
+        </button>
+
+        <button
+          id="pill-my-region"
+          type="button"
+          onclick="setRegionFilter('MY_REGION')"
+          class="neu-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold cursor-pointer"
+        >
+          <span id="my-region-label">My Region: Asia-Pacific</span> (<span id="count-region-pill">0</span>)
+        </button>
+
+        <div class="relative">
+          <label for="other-regions-select" class="sr-only">Filter by other region</label>
+          <select
+            id="other-regions-select"
+            onchange="setOtherRegion(this.value)"
+            class="neu-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#76b900]/40"
+          >
+            <option value="" class="text-slate-900">Other Regions...</option>
+            <option value="Asia-Pacific" class="text-slate-900">Asia-Pacific (APAC)</option>
+            <option value="North America" class="text-slate-900">North America (NA)</option>
+            <option value="Europe" class="text-slate-900">Europe (EU)</option>
+            <option value="Oceania" class="text-slate-900">Oceania (OCE)</option>
+            <option value="South America" class="text-slate-900">South America (SA)</option>
+          </select>
+        </div>
+
+        <div class="ml-auto flex items-center gap-2 flex-wrap">
+          <button
+            id="sound-toggle-btn"
+            type="button"
+            onclick="toggleSoundAlerts()"
+            class="neu-pill px-3 py-2 rounded-2xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+            title="Toggle Web Audio chime when watched storage comes back in stock"
+          >
+            <span id="sound-icon">🔔</span>
+            <span id="sound-status-text">Chime: ON</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="runPingTest()"
+            class="neu-pill px-3 py-2 rounded-2xl text-xs font-bold text-sky-600 dark:text-sky-400 flex items-center gap-1.5 cursor-pointer"
+            title="Measure real-time latency jitter across all regions"
+          >
+            <span>📡 Ping Test</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="simulateStockShift()"
+            class="neu-pill px-3 py-2 rounded-2xl text-xs font-bold text-[#5a9100] dark:text-[#8ce000] flex items-center gap-1.5 cursor-pointer"
+            title="Simulate Japan storage restock alert chime and toast popup"
+          >
+            <span>⚡ Test Stock Restock</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="resetStoredOverrides()"
+            class="neu-pill px-3 py-2 rounded-2xl text-xs font-semibold text-theme-muted hover:text-theme-primary flex items-center gap-1 cursor-pointer"
+            title="Clear saved browser stock overrides and restore defaults"
+          >
+            <span>↺ Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Filter Pills, Sort Toggle & Search Input -->
+      <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="status-all"
+            type="button"
+            onclick="setStatusFilter('ALL')"
+            class="neu-pill neu-pill-active px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer"
+          >
+            All (<span id="filter-count-all">0</span>)
+          </button>
+          <button
+            id="status-available"
+            type="button"
+            onclick="setStatusFilter('AVAILABLE')"
+            class="neu-pill px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+          >
+            In Stock (<span id="filter-count-avail">0</span>)
+          </button>
+          <button
+            id="status-oos"
+            type="button"
+            onclick="setStatusFilter('OUT_OF_STOCK')"
+            class="neu-pill px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+          >
+            Sold Out (<span id="filter-count-oos">0</span>)
+          </button>
+
+          <span class="hidden sm:inline text-theme-muted mx-0.5">|</span>
+
+          <button
+            id="sort-toggle-btn"
+            type="button"
+            onclick="toggleSortMode()"
+            class="neu-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            title="Switch sorting between Nearest Distance and Lowest Ping (ms)"
+          >
+            <span>⇅ Sort:</span>
+            <span id="sort-mode-label" class="text-[#5a9100] dark:text-[#8ce000]">Nearest (km)</span>
+          </button>
+        </div>
+
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-theme-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            oninput="renderServers()"
+            placeholder="Search NVIDIA server city, country, zone ID, or stock status (e.g., India, Japan, sold out)..."
+            class="w-full neu-inset rounded-2xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-theme-primary placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#76b900]/50"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVER LIST SECTION -->
+    <section aria-label="NVIDIA Server Stock List" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h2 id="list-header-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-theme-secondary">
+          ALL OFFICIAL NVIDIA SERVERS (ORDERED NEAREST TO FARTHEST)
+        </h2>
+        <span id="showing-count-text" class="text-xs font-semibold text-theme-muted">
+          Showing 0 servers
+        </span>
+      </div>
+
+      <div id="server-list-container" class="space-y-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- TRANSPARENCY & OFFICIAL STATUS FOOTER -->
+    <footer class="neu-card rounded-2xl p-4 sm:p-5 text-xs text-theme-muted flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="space-y-1">
+        <p class="font-semibold text-theme-secondary">
+          Storage Add-On Stock & Live Server Telemetry:
+        </p>
+        <p class="leading-relaxed">
+          Displays Persistent Cloud Storage add-on availability (<span class="font-mono-code font-bold text-theme-primary">200 GB</span>, <span class="font-mono-code font-bold text-theme-primary">500 GB</span>, <span class="font-mono-code font-bold text-theme-primary">1 TB</span>) alongside live datacenter health from <span class="font-mono-code text-theme-primary">status.geforcenow.com</span> and real HTTP round-trip edge latency (<span class="font-mono-code font-bold text-[#5a9100] dark:text-[#8ce000]">LIVE RTT</span>). Manual stock toggles and watchlists are saved in your browser.
+        </p>
+      </div>
+      <div class="shrink-0 flex items-center gap-2">
+        <a
+          href="https://www.nvidia.com/en-us/geforce-now/memberships/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="neu-pill px-3.5 py-2 rounded-xl text-xs font-bold hover:text-[#76b900] inline-flex items-center gap-1.5 whitespace-nowrap"
+        >
+          <span>Check NVIDIA Portal</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full px-3 sm:px-0 pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY_OVERRIDES = 'gfn_sniper_stock_overrides_v1';
+    const STORAGE_KEY_WATCHED = 'gfn_sniper_watched_v1';
+
+    const ORIGIN_PRESETS = {
+      'PH':   { label: 'Philippines (Asia-Pacific)', region: 'Asia-Pacific', lat: 14.5995, lon: 120.9842, baseOverheadMs: 14 },
+      'JP':   { label: 'Japan (Asia-Pacific)', region: 'Asia-Pacific', lat: 35.6762, lon: 139.6503, baseOverheadMs: 8 },
+      'SG':   { label: 'Singapore (Asia-Pacific)', region: 'Asia-Pacific', lat: 1.3521,  lon: 103.8198, baseOverheadMs: 9 },
+      'KR':   { label: 'South Korea (Asia-Pacific)', region: 'Asia-Pacific', lat: 37.5665, lon: 126.9780, baseOverheadMs: 8 },
+      'IN':   { label: 'India (Asia-Pacific)', region: 'Asia-Pacific', lat: 19.0760, lon: 72.8777,  baseOverheadMs: 15 },
+      'AU':   { label: 'Australia (Oceania)', region: 'Oceania', lat: -33.8688, lon: 151.2093, baseOverheadMs: 11 },
+      'US-W': { label: 'United States — West (North America)', region: 'North America', lat: 37.3382, lon: -121.8863, baseOverheadMs: 9 },
+      'US-E': { label: 'United States — East (North America)', region: 'North America', lat: 39.0438, lon: -77.4874,  baseOverheadMs: 9 },
+      'UK':   { label: 'United Kingdom (Europe)', region: 'Europe', lat: 51.5072, lon: -0.1276,   baseOverheadMs: 9 },
+      'EU':   { label: 'Germany / Central EU (Europe)', region: 'Europe', lat: 50.1109, lon: 8.6821,    baseOverheadMs: 8 },
+      'BR':   { label: 'Brazil (South America)', region: 'South America', lat: -23.5505, lon: -46.6333, baseOverheadMs: 14 }
+    };
+
+    const INITIAL_SERVERS = [
+      {
+        id: 'jp-tyo',
+        country: 'Japan',
+        city: 'Tokyo',
+        zoneId: 'NP-TYO-01',
+        matchCodes: ['NP-TYO-01', 'NP-TYO-02', 'JP East'],
+        probeHost: 'https://np-tyo-01.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Asia-Pacific',
+        lat: 35.6762,
+        lon: 139.6503,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': false, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'tw-tpe',
+        country: 'Taiwan',
+        city: 'Taipei (Taiwan Mobile)',
+        zoneId: 'NPA-TWM-TPE-02',
+        matchCodes: ['NPA-TWM-TPE-02', 'NPA-TWM-TPE-01', 'Taiwan Mobile'],
+        probeHost: null,
+        provider: 'Alliance (TWM)',
+        region: 'Asia-Pacific',
+        lat: 25.0330,
+        lon: 121.5654,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': false, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'kr-sel',
+        country: 'South Korea',
+        city: 'Seoul (LG U+)',
+        zoneId: 'NPA-GKR-SEL-02',
+        matchCodes: ['NPA-GKR-SEL-02', 'NPA-GKR-SEL-01', 'LG U+'],
+        probeHost: null,
+        provider: 'Alliance (LG U+)',
+        region: 'Asia-Pacific',
+        lat: 37.5665,
+        lon: 126.9780,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'th-bkk',
+        country: 'Thailand',
+        city: 'Bangkok (Bro.game)',
+        zoneId: 'NPA-BPC-BKK-01',
+        matchCodes: ['NPA-BPC-BKK-01', 'Bro.game'],
+        probeHost: null,
+        provider: 'Alliance (Bro.game)',
+        region: 'Asia-Pacific',
+        lat: 13.7563,
+        lon: 100.5018,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': false, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'my-kul',
+        country: 'Malaysia',
+        city: 'Kuala Lumpur (Yes 5G)',
+        zoneId: 'NPA-YES-KUL-01',
+        matchCodes: ['NPA-YES-KUL-01', 'Yes 5G'],
+        probeHost: null,
+        provider: 'Alliance (Yes 5G)',
+        region: 'Asia-Pacific',
+        lat: 3.1390,
+        lon: 101.6869,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': false, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'in-bom',
+        country: 'India',
+        city: 'Mumbai',
+        zoneId: 'NP-BOM-01',
+        matchCodes: ['NP-BOM-01', 'India'],
+        probeHost: 'https://np-bom-01.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Asia-Pacific',
+        lat: 19.0760,
+        lon: 72.8777,
+        serverOnline: true,
+        rawStatus: 'operational',
+        // Fixed: India storage marked Sold Out by default
+        storageTiers: { '200GB': false, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'au-syd',
+        country: 'Australia',
+        city: 'Sydney (Pentanet)',
+        zoneId: 'NPA-PNT-SYD-02',
+        matchCodes: ['NPA-PNT-SYD-02', 'NPA-PNT-SYD-01', 'Pentanet'],
+        probeHost: null,
+        provider: 'Alliance (Pentanet)',
+        region: 'Oceania',
+        lat: -33.8688,
+        lon: 151.2093,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'bg-sof',
+        country: 'Bulgaria',
+        city: 'Sofia',
+        zoneId: 'NP-SOF-02',
+        matchCodes: ['NP-SOF-02', 'NP-SOF-01', 'EU Southeast'],
+        probeHost: 'https://np-sof-02.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Europe',
+        lat: 42.6977,
+        lon: 23.3219,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'pl-waw',
+        country: 'Poland',
+        city: 'Warsaw',
+        zoneId: 'NP-WAW-01',
+        matchCodes: ['NP-WAW-01', 'EU East'],
+        probeHost: 'https://np-waw-01.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Europe',
+        lat: 52.2297,
+        lon: 21.0122,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': false }
+      },
+      {
+        id: 'de-frk',
+        country: 'Germany',
+        city: 'Frankfurt',
+        zoneId: 'NP-FRK-06',
+        matchCodes: ['NP-FRK-06', 'NP-FRK-04', 'NP-FRK-05', 'EU Central'],
+        probeHost: 'https://np-frk-06.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Europe',
+        lat: 50.1109,
+        lon: 8.6821,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': false, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'nl-ams',
+        country: 'Netherlands',
+        city: 'Amsterdam',
+        zoneId: 'NP-AMS-05',
+        matchCodes: ['NP-AMS-05', 'NP-AMS-02', 'EU Northeast'],
+        probeHost: 'https://np-ams-05.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Europe',
+        lat: 52.3676,
+        lon: 4.9041,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'fr-par',
+        country: 'France',
+        city: 'Paris',
+        zoneId: 'NP-PAR-04',
+        matchCodes: ['NP-PAR-04', 'NP-PAR-02', 'EU Southwest'],
+        probeHost: 'https://np-par-04.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Europe',
+        lat: 48.8566,
+        lon: 2.3522,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'gb-lon',
+        country: 'United Kingdom',
+        city: 'London',
+        zoneId: 'NP-LON-05',
+        matchCodes: ['NP-LON-05', 'NP-LON-03', 'EU West'],
+        probeHost: 'https://np-lon-05.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Europe',
+        lat: 51.5072,
+        lon: -0.1276,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'se-sth',
+        country: 'Sweden',
+        city: 'Stockholm',
+        zoneId: 'NP-STH-03',
+        matchCodes: ['NP-STH-03', 'NP-STH-01', 'EU Northwest'],
+        probeHost: 'https://np-sth-03.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'Europe',
+        lat: 59.3293,
+        lon: 18.0686,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'us-sjc',
+        country: 'United States',
+        city: 'San Jose / California',
+        zoneId: 'NP-SJC6-04',
+        matchCodes: ['NP-SJC6-04', 'NP-SJC6-01', 'US West'],
+        probeHost: 'https://np-sjc6-04.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 37.3382,
+        lon: -121.8863,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': false }
+      },
+      {
+        id: 'us-pdx',
+        country: 'United States',
+        city: 'Portland / Oregon',
+        zoneId: 'NP-PDX-01',
+        matchCodes: ['NP-PDX-01', 'US Northwest'],
+        probeHost: 'https://np-pdx-01.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 45.5152,
+        lon: -122.6784,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'us-lax',
+        country: 'United States',
+        city: 'Los Angeles / California',
+        zoneId: 'NP-LAX-03',
+        matchCodes: ['NP-LAX-03', 'NP-LAX-02', 'US Southwest'],
+        probeHost: 'https://np-lax-03.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 34.0522,
+        lon: -118.2437,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': false, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'us-phx',
+        country: 'United States',
+        city: 'Phoenix / Arizona',
+        zoneId: 'NP-PHX-02',
+        matchCodes: ['NP-PHX-02', 'NP-PHX-01', 'US Mountain'],
+        probeHost: 'https://np-phx-02.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 33.4484,
+        lon: -112.0740,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'us-dal',
+        country: 'United States',
+        city: 'Dallas / Texas',
+        zoneId: 'NP-DAL-04',
+        matchCodes: ['NP-DAL-04', 'NP-DAL-03', 'US South'],
+        probeHost: 'https://np-dal-04.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 32.7767,
+        lon: -96.7970,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'us-chi',
+        country: 'United States',
+        city: 'Chicago / Illinois',
+        zoneId: 'NP-CHI-04',
+        matchCodes: ['NP-CHI-04', 'NP-CHI-03', 'US Midwest'],
+        probeHost: 'https://np-chi-04.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 41.8781,
+        lon: -87.6298,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': false }
+      },
+      {
+        id: 'us-ash',
+        country: 'United States',
+        city: 'Ashburn / Virginia',
+        zoneId: 'NP-ASH-04',
+        matchCodes: ['NP-ASH-04', 'NP-ASH-03', 'US East'],
+        probeHost: 'https://np-ash-04.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 39.0438,
+        lon: -77.4874,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'us-nwk',
+        country: 'United States',
+        city: 'Newark / New Jersey',
+        zoneId: 'NP-NWK-03',
+        matchCodes: ['NP-NWK-03', 'NP-NWK-02', 'US Northeast'],
+        probeHost: 'https://np-nwk-03.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 40.7357,
+        lon: -74.1724,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': false, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'us-atl',
+        country: 'United States',
+        city: 'Atlanta / Georgia',
+        zoneId: 'NP-ATL-03',
+        matchCodes: ['NP-ATL-03', 'NP-ATL-02', 'US Southeast'],
+        probeHost: 'https://np-atl-03.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 33.7490,
+        lon: -84.3880,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'us-mia',
+        country: 'United States',
+        city: 'Miami / Florida',
+        zoneId: 'NP-MIA-03',
+        matchCodes: ['NP-MIA-03', 'NP-MIA-01', 'US South Florida'],
+        probeHost: 'https://np-mia-03.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 25.7617,
+        lon: -80.1918,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': false, '1TB': false }
+      },
+      {
+        id: 'ca-yyz',
+        country: 'Canada',
+        city: 'Toronto',
+        zoneId: 'NP-YYZ-01',
+        matchCodes: ['NP-YYZ-01', 'CA East'],
+        probeHost: 'https://np-yyz-01.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 43.6532,
+        lon: -79.3832,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      },
+      {
+        id: 'ca-mon',
+        country: 'Canada',
+        city: 'Montreal',
+        zoneId: 'NP-MON-02',
+        matchCodes: ['NP-MON-02', 'NP-MON-01', 'CA Montreal'],
+        probeHost: 'https://np-mon-02.cloudmatchbeta.nvidiagrid.net',
+        provider: 'NVIDIA',
+        region: 'North America',
+        lat: 45.5017,
+        lon: -73.5673,
+        serverOnline: true,
+        rawStatus: 'operational',
+        storageTiers: { '200GB': true, '500GB': true, '1TB': true }
+      }
+    ];
+
+    function loadSavedOverrides() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_OVERRIDES);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveOverrides(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY_OVERRIDES, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function loadSavedWatched() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_WATCHED);
+        if (!raw) return ['jp-tyo', 'tw-tpe', 'kr-sel', 'in-bom'];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : ['jp-tyo', 'tw-tpe', 'kr-sel', 'in-bom'];
+      } catch (_) {
+        return ['jp-tyo', 'tw-tpe', 'kr-sel', 'in-bom'];
+      }
+    }
+
+    function saveWatched(setObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY_WATCHED, JSON.stringify(Array.from(setObj)));
+      } catch (_) {}
+    }
+
+    function buildServersWithOverrides() {
+      const overrides = loadSavedOverrides();
+      return INITIAL_SERVERS.map(s => {
+        const customTiers = overrides[s.id];
+        return {
+          ...s,
+          storageTiers: customTiers ? { ...customTiers } : { ...s.storageTiers }
+        };
+      });
+    }
+
+    let servers = buildServersWithOverrides();
+    let watchedIds = new Set(loadSavedWatched());
+    let regionMode = 'ALL';
+    let specificRegion = '';
+    let statusFilter = 'ALL';
+    let sortMode = 'DISTANCE';
+    let autoRefreshEnabled = true;
+    let soundAlertsEnabled = true;
+    let countdown = 30;
+    let timerInterval = null;
+    let audioCtx = null;
+    let livePingMap = {};
+    let isProbing = false;
+
+    function computeHasAnyTier(tiers) {
+      if (!tiers) return false;
+      return Boolean(tiers['200GB'] || tiers['500GB'] || tiers['1TB']);
+    }
+
+    function syncThemeButtonUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const iconEl = document.getElementById('theme-icon');
+      const labelEl = document.getElementById('theme-label');
+      if (!iconEl || !labelEl) return;
+
+      if (isDark) {
+        iconEl.textContent = '☀️';
+        labelEl.textContent = 'Light';
+      } else {
+        iconEl.textContent = '🌙';
+        labelEl.textContent = 'Dark';
+      }
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const willBeDark = !root.classList.contains('dark');
+      if (willBeDark) {
+        root.classList.add('dark');
+        localStorage.setItem('gfn_sniper_theme', 'dark');
+      } else {
+        root.classList.remove('dark');
+        localStorage.setItem('gfn_sniper_theme', 'light');
+      }
+      syncThemeButtonUI();
+    }
+
+    function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+      const toRad = deg => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
+    function getCurrentOrigin() {
+      const select = document.getElementById('origin-select');
+      return ORIGIN_PRESETS[select.value] || ORIGIN_PRESETS['PH'];
+    }
+
+    function estimateFiberLatencyMs(distanceKm, origin) {
+      const fiberRtt = (distanceKm * 2) / 185;
+      const hopPenalty = distanceKm > 8000 ? 18 : distanceKm > 3500 ? 10 : 4;
+      return Math.max(8, Math.round(origin.baseOverheadMs + fiberRtt + hopPenalty));
+    }
+
+    async function timedNoCorsProbe(url, timeoutMs = 3500) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      const start = performance.now();
+      try {
+        await fetch(`${url}/?t=${Date.now()}`, {
+          mode: 'no-cors',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        const rtt = Math.round(performance.now() - start);
+        clearTimeout(timeoutId);
+        return rtt > 0 ? rtt : 1;
+      } catch (_) {
+        clearTimeout(timeoutId);
+        return null;
+      }
+    }
+
+    async function probeServerHost(srv) {
+      if (!srv.probeHost) return null;
+      const warmup = await timedNoCorsProbe(srv.probeHost, 3500);
+      if (warmup === null) return null;
+
+      const sample1 = await timedNoCorsProbe(srv.probeHost, 3000);
+      const sample2 = await timedNoCorsProbe(srv.probeHost, 3000);
+      const validSamples = [sample1, sample2].filter(v => typeof v === 'number' && v > 0);
+      if (validSamples.length === 0) return warmup;
+      return Math.min(...validSamples);
+    }
+
+    async function runPingTest(silent = false) {
+      if (isProbing) return;
+      isProbing = true;
+
+      const progressBadge = document.getElementById('probe-progress-badge');
+      const probeableServers = servers.filter(s => Boolean(s.probeHost));
+      let completed = 0;
+
+      if (!silent) {
+        showToast(
+          'Running Live Edge Ping Test',
+          `Probing ${probeableServers.length} NVIDIA *.cloudmatchbeta.nvidiagrid.net hosts from your connection...`,
+          'info'
+        );
+      }
+
+      if (progressBadge) {
+        progressBadge.textContent = `RTT Probe: 0/${probeableServers.length}`;
+      }
+
+      const batchSize = 4;
+      for (let i = 0; i < probeableServers.length; i += batchSize) {
+        const batch = probeableServers.slice(i, i + batchSize);
+        await Promise.all(
+          batch.map(async srv => {
+            const measuredMs = await probeServerHost(srv);
+            if (measuredMs !== null) {
+              livePingMap[srv.id] = { ms: measuredMs, isLive: true };
+            }
+            completed += 1;
+            if (progressBadge) {
+              progressBadge.textContent = `RTT Probe: ${completed}/${probeableServers.length}`;
+            }
+          })
+        );
+        renderServers();
+      }
+
+      isProbing = false;
+      const liveCount = Object.values(livePingMap).filter(v => v.isLive).length;
+      if (progressBadge) {
+        progressBadge.textContent = `Live RTT: ${liveCount}/${probeableServers.length} edges`;
+      }
+      updateTimestamp();
+      renderServers();
+    }
+
+    function getLatencyBadgeClasses(ms) {
+      if (ms < 85) {
+        return {
+          pill: 'bg-emerald-500/15 text-[#5a9100] dark:text-[#8ce000] border border-[#76b900]/30',
+          dot: 'bg-[#76b900]'
+        };
+      }
+      if (ms < 165) {
+        return {
+          pill: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30',
+          dot: 'bg-amber-500'
+        };
+      }
+      return {
+        pill: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30',
+        dot: 'bg-rose-500'
+      };
+    }
+
+    function getEnrichedServers() {
+      const origin = getCurrentOrigin();
+      const enriched = servers.map(srv => {
+        const distanceKm = calculateDistanceKm(origin.lat, origin.lon, srv.lat, srv.lon);
+        const liveEntry = livePingMap[srv.id];
+        const pingMs = liveEntry && liveEntry.isLive
+          ? liveEntry.ms
+          : estimateFiberLatencyMs(distanceKm, origin);
+        const isLivePing = Boolean(liveEntry && liveEntry.isLive);
+        const hasAnyTier = computeHasAnyTier(srv.storageTiers);
+        const effectiveInStock = Boolean(hasAnyTier && srv.serverOnline);
+
+        return {
+          ...srv,
+          distanceKm,
+          pingMs,
+          isLivePing,
+          effectiveInStock
+        };
+      });
+
+      if (sortMode === 'PING') {
+        return enriched.sort((a, b) => a.pingMs - b.pingMs);
+      }
+      return enriched.sort((a, b) => a.distanceKm - b.distanceKm);
+    }
+
+    function playStockAlertChime() {
+      if (!soundAlertsEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const notes = [587.33, 880.0, 1174.66];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.35);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.36);
+        });
+      } catch (err) {
+        console.warn('Audio alert skipped:', err);
+      }
+    }
+
+    function showToast(title, message, variant = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const accentBorder =
+        variant === 'stock'
+          ? 'border-l-4 border-l-[#76b900]'
+          : variant === 'warn'
+          ? 'border-l-4 border-l-rose-500'
+          : 'border-l-4 border-l-sky-500';
+
+      toast.className = `toast-enter pointer-events-auto neu-card ${accentBorder} rounded-2xl p-3.5 shadow-xl flex items-start gap-3`;
+      toast.innerHTML = `
+        <div class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${
+          variant === 'stock' ? 'bg-[#76b900] live-pulse' : variant === 'warn' ? 'bg-rose-500' : 'bg-sky-500'
+        }"></div>
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-extrabold text-theme-primary">${escapeHtml(title)}</p>
+          <p class="text-xs text-theme-secondary mt-0.5 leading-snug">${escapeHtml(message)}</p>
+        </div>
+        <button type="button" aria-label="Dismiss notification" class="text-theme-muted hover:text-theme-primary text-xs font-bold px-1 cursor-pointer">✕</button>
+      `;
+
+      const closeBtn = toast.querySelector('button');
+      closeBtn.addEventListener('click', () => toast.remove());
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 5200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toggleWatch(serverId) {
+      const srv = servers.find(s => s.id === serverId);
+      if (!srv) return;
+
+      if (watchedIds.has(serverId)) {
+        watchedIds.delete(serverId);
+        showToast('Watch Removed', `Stopped watching ${srv.country} (${srv.zoneId}).`, 'info');
+      } else {
+        watchedIds.add(serverId);
+        showToast(
+          'Stock Alert Active',
+          `You will be notified when ${srv.country} (${srv.zoneId}) storage stock changes.`,
+          'stock'
+        );
+      }
+      saveWatched(watchedIds);
+      renderServers();
+    }
+
+    function toggleServerStorageStock(serverId) {
+      let restockedServer = null;
+      const overrides = loadSavedOverrides();
+
+      servers = servers.map(srv => {
+        if (srv.id !== serverId) return srv;
+        const currentlyInStock = computeHasAnyTier(srv.storageTiers);
+        const nextStock = !currentlyInStock;
+        const nextTiers = nextStock
+          ? { '200GB': true, '500GB': true, '1TB': true }
+          : { '200GB': false, '500GB': false, '1TB': false };
+
+        overrides[serverId] = nextTiers;
+
+        if (nextStock) {
+          restockedServer = srv;
+        } else {
+          showToast(
+            `Marked Sold Out: ${srv.country}`,
+            `${srv.city} (${srv.zoneId}) persistent storage marked Sold Out.`,
+            'warn'
+          );
+        }
+
+        return {
+          ...srv,
+          storageTiers: nextTiers
+        };
+      });
+
+      saveOverrides(overrides);
+
+      if (restockedServer) {
+        if (watchedIds.has(restockedServer.id)) {
+          playStockAlertChime();
+        }
+        showToast(
+          `STORAGE IN STOCK: ${restockedServer.country.toUpperCase()}!`,
+          `${restockedServer.city} (${restockedServer.zoneId}) storage add-ons (200GB / 500GB / 1TB) are now marked IN STOCK.`,
+          'stock'
+        );
+      }
+
+      updateTimestamp();
+      renderServers();
+    }
+
+    function resetStoredOverrides() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_OVERRIDES);
+        localStorage.removeItem(STORAGE_KEY_WATCHED);
+      } catch (_) {}
+      servers = buildServersWithOverrides();
+      watchedIds = new Set(['jp-tyo', 'tw-tpe', 'kr-sel', 'in-bom']);
+      updateTimestamp();
+      renderServers();
+      showToast('Defaults Restored', 'Cleared saved browser stock overrides and restored default states.', 'info');
+    }
+
+    function toggleSoundAlerts() {
+      soundAlertsEnabled = !soundAlertsEnabled;
+      const statusEl = document.getElementById('sound-status-text');
+      const iconEl = document.getElementById('sound-icon');
+      if (soundAlertsEnabled) {
+        statusEl.textContent = 'Chime: ON';
+        iconEl.textContent = '🔔';
+        playStockAlertChime();
+      } else {
+        statusEl.textContent = 'Chime: OFF';
+        iconEl.textContent = '🔕';
+      }
+    }
+
+    function updateTimestamp() {
+      const now = new Date();
+      const formatted = now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('last-updated-text').textContent = `Updated ${formatted}`;
+    }
+
+    function setApiSourceBadge(state, detailText) {
+      const badgeEl = document.getElementById('api-source-badge');
+      const dotEl = document.getElementById('api-source-dot');
+      const textEl = document.getElementById('api-source-text');
+      const bannerDetailEl = document.getElementById('telemetry-status-detail');
+
+      if (state === 'LIVE') {
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide bg-emerald-500/15 text-[#68a400] dark:text-[#8ce000] border border-[#76b900]/30';
+        dotEl.className = 'w-2 h-2 rounded-full bg-[#76b900] live-pulse';
+        textEl.textContent = 'LIVE NVIDIA STATUS API';
+      } else if (state === 'INCIDENT') {
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
+        dotEl.className = 'w-2 h-2 rounded-full bg-amber-500 live-pulse';
+        textEl.textContent = 'LIVE API • ACTIVE NOTICE';
+      } else {
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30';
+        dotEl.className = 'w-2 h-2 rounded-full bg-rose-500';
+        textEl.textContent = 'API OFFLINE / CACHED';
+      }
+
+      if (bannerDetailEl && detailText) {
+        bannerDetailEl.textContent = detailText;
+      }
+    }
+
+    function formatComponentStatusLabel(rawStatus) {
+      switch (rawStatus) {
+        case 'operational':
+          return 'Server Online';
+        case 'degraded_performance':
+          return 'Degraded';
+        case 'partial_outage':
+          return 'Partial Outage';
+        case 'major_outage':
+          return 'Major Outage';
+        case 'under_maintenance':
+          return 'Maintenance';
+        default:
+          return 'Server Online';
+      }
+    }
+
+    async function fetchRealNvidiaStatus(isManual = false) {
+      const recoveredWatched = [];
+
+      try {
+        const res = await fetch('https://status.geforcenow.com/api/v2/summary.json', {
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const components = Array.isArray(data.components) ? data.components : [];
+        const incidents = Array.isArray(data.incidents) ? data.incidents : [];
+        const maintenances = Array.isArray(data.scheduled_maintenances) ? data.scheduled_maintenances : [];
+
+        let matchedCount = 0;
+
+        servers = servers.map(srv => {
+          const wasOnline = srv.serverOnline;
+
+          const matchedComp = components.find(comp => {
+            const compName = (comp.name || '').toLowerCase();
+            return srv.matchCodes.some(code => compName.includes(code.toLowerCase()));
+          });
+
+          if (matchedComp) {
+            matchedCount += 1;
+            const rawStatus = matchedComp.status || 'operational';
+            const nextOnline = rawStatus === 'operational';
+
+            if (!wasOnline && nextOnline && watchedIds.has(srv.id)) {
+              recoveredWatched.push(srv);
+            }
+
+            return {
+              ...srv,
+              serverOnline: nextOnline,
+              rawStatus,
+              statusLabel: formatComponentStatusLabel(rawStatus)
+            };
+          }
+
+          return {
+            ...srv,
+            statusLabel: formatComponentStatusLabel(srv.rawStatus || 'operational')
+          };
+        });
+
+        const activeIncidents = incidents.filter(i => i.status !== 'resolved');
+        const activeMaint = maintenances.filter(m => m.status === 'in_progress');
+
+        if (activeIncidents.length > 0) {
+          setApiSourceBadge(
+            'INCIDENT',
+            `Live status.geforcenow.com API (${matchedCount} zones matched) — Active Incident: ${activeIncidents[0].name}`
+          );
+        } else if (activeMaint.length > 0) {
+          setApiSourceBadge(
+            'INCIDENT',
+            `Live status.geforcenow.com API (${matchedCount} zones matched) — Maintenance: ${activeMaint[0].name}`
+          );
+        } else {
+          setApiSourceBadge(
+            'LIVE',
+            `Connected to status.geforcenow.com (${matchedCount}/${servers.length} zones verified live) + Storage Stock Matrix active.`
+          );
+        }
+
+        if (isManual) {
+          showToast(
+            'NVIDIA Status Synced',
+            `Fetched live Statuspage telemetry (${components.length} components checked).`,
+            'info'
+          );
+        }
+      } catch (err) {
+        console.warn('Statuspage fetch failed:', err);
+        setApiSourceBadge(
+          'OFFLINE',
+          'Could not reach status.geforcenow.com (network offline or blocked); showing cached zone & stock state.'
+        );
+      }
+
+      updateTimestamp();
+      renderServers();
+
+      if (recoveredWatched.length > 0) {
+        playStockAlertChime();
+        recoveredWatched.forEach(srv => {
+          showToast(
+            `ZONE ONLINE: ${srv.country.toUpperCase()}!`,
+            `${srv.city} (${srv.zoneId}) is back online on NVIDIA Statuspage!`,
+            'stock'
+          );
+        });
+      }
+    }
+
+    function simulateStockShift() {
+      toggleServerStorageStock('jp-tyo');
+    }
+
+    function triggerManualRefresh() {
+      const icon = document.getElementById('refresh-icon');
+      icon.classList.remove('rotate-360');
+      void icon.offsetWidth;
+      icon.classList.add('rotate-360');
+
+      countdown = 30;
+      document.getElementById('countdown-badge').textContent = `${countdown}s`;
+      fetchRealNvidiaStatus(true);
+      runPingTest(true);
+    }
+
+    function toggleAutoRefresh() {
+      autoRefreshEnabled = !autoRefreshEnabled;
+      const statusEl = document.getElementById('auto-refresh-status');
+      const dotEl = document.getElementById('auto-refresh-dot');
+      const btnEl = document.getElementById('auto-refresh-btn');
+
+      if (autoRefreshEnabled) {
+        statusEl.textContent = 'ON';
+        statusEl.className = 'text-[#68a400] dark:text-[#8ce000] font-bold';
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-[#76b900]';
+        btnEl.classList.remove('neu-btn-active');
+      } else {
+        statusEl.textContent = 'OFF';
+        statusEl.className = 'text-theme-muted font-bold';
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+        btnEl.classList.add('neu-btn-active');
+      }
+    }
+
+    function toggleSortMode() {
+      sortMode = sortMode === 'DISTANCE' ? 'PING' : 'DISTANCE';
+      const label = document.getElementById('sort-mode-label');
+      const headerTitle = document.getElementById('list-header-title');
+
+      if (sortMode === 'PING') {
+        label.textContent = 'Lowest Ping (ms)';
+        headerTitle.textContent = 'ALL OFFICIAL NVIDIA SERVERS (ORDERED LOWEST PING TO HIGHEST)';
+      } else {
+        label.textContent = 'Nearest (km)';
+        headerTitle.textContent = 'ALL OFFICIAL NVIDIA SERVERS (ORDERED NEAREST TO FARTHEST)';
+      }
+      renderServers();
+    }
+
+    function startCountdownLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      const badge = document.getElementById('countdown-badge');
+
+      timerInterval = setInterval(() => {
+        if (!autoRefreshEnabled) return;
+        countdown -= 1;
+        if (countdown <= 0) {
+          countdown = 30;
+          fetchRealNvidiaStatus(false);
+        }
+        badge.textContent = `${countdown}s`;
+      }, 1000);
+    }
+
+    function setRegionFilter(mode) {
+      regionMode = mode;
+      if (mode !== 'SPECIFIC_REGION') {
+        document.getElementById('other-regions-select').value = '';
+        specificRegion = '';
+      }
+      updateFilterPillStyles();
+      renderServers();
+    }
+
+    function setOtherRegion(regionValue) {
+      if (!regionValue) {
+        setRegionFilter('ALL');
+        return;
+      }
+      regionMode = 'SPECIFIC_REGION';
+      specificRegion = regionValue;
+      updateFilterPillStyles();
+      renderServers();
+    }
+
+    function setStatusFilter(filter) {
+      statusFilter = filter;
+      const allBtn = document.getElementById('status-all');
+      const availBtn = document.getElementById('status-available');
+      const oosBtn = document.getElementById('status-oos');
+
+      [allBtn, availBtn, oosBtn].forEach(btn => {
+        btn.className = 'neu-pill px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer';
+      });
+
+      if (filter === 'ALL') {
+        allBtn.className = 'neu-pill neu-pill-active px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer';
+      } else if (filter === 'AVAILABLE') {
+        availBtn.className = 'neu-pill neu-pill-active px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer';
+      } else if (filter === 'OUT_OF_STOCK') {
+        oosBtn.className = 'neu-pill neu-pill-active px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer';
+      }
+
+      renderServers();
+    }
+
+    function updateFilterPillStyles() {
+      const origin = getCurrentOrigin();
+      const allPill = document.getElementById('pill-all-servers');
+      const myRegionPill = document.getElementById('pill-my-region');
+      const myRegionLabel = document.getElementById('my-region-label');
+
+      myRegionLabel.textContent = `My Region: ${origin.region}`;
+
+      allPill.className = 'neu-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold cursor-pointer';
+      myRegionPill.className = 'neu-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold cursor-pointer';
+
+      if (regionMode === 'ALL') {
+        allPill.className = 'neu-pill neu-pill-active px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer';
+      } else if (regionMode === 'MY_REGION') {
+        myRegionPill.className = 'neu-pill neu-pill-active px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer';
+      }
+    }
+
+    function renderStorageTiersHtml(srv) {
+      const tiers = ['200GB', '500GB', '1TB'];
+      return tiers
+        .map(tier => {
+          const isTierAvailable = srv.serverOnline && srv.storageTiers && srv.storageTiers[tier];
+          return isTierAvailable
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono-code font-bold bg-emerald-500/15 text-[#5a9100] dark:text-[#8ce000] border border-[#76b900]/30" title="${tier} Persistent Storage: Available">✓ ${tier}</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono-code font-semibold bg-rose-500/10 text-rose-600/80 dark:text-rose-400/80 border border-rose-500/20 line-through" title="${tier} Persistent Storage: Sold Out">${tier}</span>`;
+        })
+        .join('');
+    }
+
+    function renderServers() {
+      const origin = getCurrentOrigin();
+      const sortedAll = getEnrichedServers();
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const totalCount = sortedAll.length;
+      const inStockCount = sortedAll.filter(s => s.effectiveInStock).length;
+      const soldOutCount = totalCount - inStockCount;
+
+      document.getElementById('kpi-total').textContent = totalCount;
+      document.getElementById('kpi-available').textContent = inStockCount;
+      document.getElementById('kpi-oos').textContent = soldOutCount;
+
+      document.getElementById('filter-count-all').textContent = totalCount;
+      document.getElementById('filter-count-avail').textContent = inStockCount;
+      document.getElementById('filter-count-oos').textContent = soldOutCount;
+
+      const myRegionServers = sortedAll.filter(s => s.region === origin.region);
+      document.getElementById('count-all-pill').textContent = totalCount;
+      document.getElementById('count-region-pill').textContent = myRegionServers.length;
+
+      const filtered = sortedAll.filter(srv => {
+        if (regionMode === 'MY_REGION' && srv.region !== origin.region) return false;
+        if (regionMode === 'SPECIFIC_REGION' && specificRegion && srv.region !== specificRegion) return false;
+
+        if (statusFilter === 'AVAILABLE' && !srv.effectiveInStock) return false;
+        if (statusFilter === 'OUT_OF_STOCK' && srv.effectiveInStock) return false;
+
+        if (query) {
+          const stockKeyword = srv.effectiveInStock ? 'in stock available' : 'sold out out of stock unavailable';
+          const haystack = `${srv.country} ${srv.city} ${srv.zoneId} ${srv.region} ${srv.provider} ${stockKeyword}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('showing-count-text').textContent =
+        `Showing ${filtered.length} ${filtered.length === 1 ? 'server' : 'servers'}`;
+
+      const container = document.getElementById('server-list-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="neu-card rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-bold text-theme-primary">No matching NVIDIA storage servers found</p>
+            <p class="text-xs text-theme-muted">Try clearing your search filter or switching region/stock tabs.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((srv, index) => {
+          const isWatching = watchedIds.has(srv.id);
+          const isNearest = index === 0 && regionMode === 'ALL' && !query && statusFilter === 'ALL';
+          const formattedKm = srv.distanceKm.toLocaleString();
+          const pingStyle = getLatencyBadgeClasses(srv.pingMs);
+          const serverHealthText = srv.statusLabel || (srv.serverOnline ? 'Server Online' : 'Maintenance');
+
+          return `
+            <div class="neu-card rounded-2xl p-4 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 transition-all">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-base sm:text-lg font-extrabold text-theme-primary">
+                    ${escapeHtml(srv.country)}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-lg neu-inset text-[11px] sm:text-xs font-mono-code font-bold text-theme-secondary">
+                    ${escapeHtml(srv.zoneId)}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] sm:text-xs font-bold ${
+                    isNearest
+                      ? 'bg-emerald-500/15 text-[#5a9100] dark:text-[#8ce000] border border-[#76b900]/30'
+                      : 'badge-neutral'
+                  }">
+                    ${isNearest ? `NEAREST (~${formattedKm} KM)` : `~${formattedKm} KM`}
+                  </span>
+                  <span
+                    class="px-2.5 py-0.5 rounded-lg text-[11px] sm:text-xs font-mono-code font-bold inline-flex items-center gap-1.5 ${pingStyle.pill}"
+                    title="${
+                      srv.isLivePing
+                        ? `Real measured HTTP round-trip time to ${srv.probeHost}`
+                        : `Great-circle fiber latency estimate from ${escapeHtml(origin.label)}`
+                    }"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full ${pingStyle.dot}"></span>
+                    ${srv.isLivePing ? `${srv.pingMs} ms` : `~${srv.pingMs} ms`}
+                    <span class="text-[9px] uppercase opacity-80">${srv.isLivePing ? 'LIVE' : 'EST'}</span>
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm text-theme-muted font-medium">
+                  <span>${escapeHtml(srv.city)} • ${escapeHtml(srv.provider)}</span>
+                  <span class="text-theme-muted">•</span>
+                  <span class="inline-flex items-center gap-1 text-xs font-semibold ${
+                    srv.serverOnline ? 'text-[#5a9100] dark:text-[#8ce000]' : 'text-amber-600 dark:text-amber-400'
+                  }">
+                    <span class="w-1.5 h-1.5 rounded-full ${srv.serverOnline ? 'bg-[#76b900]' : 'bg-amber-500'}"></span>
+                    ${escapeHtml(serverHealthText)}
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wide text-theme-muted mr-1">Storage Add-on:</span>
+                  ${renderStorageTiersHtml(srv)}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+                <button
+                  type="button"
+                  onclick="toggleServerStorageStock('${srv.id}')"
+                  class="neu-pill px-3 py-2 rounded-xl text-xs font-semibold text-theme-secondary hover:text-theme-primary cursor-pointer select-none"
+                  title="Manually toggle storage stock availability for ${escapeHtml(srv.country)}"
+                >
+                  ⇄ Toggle Stock
+                </button>
+
+                <button
+                  type="button"
+                  onclick="toggleWatch('${srv.id}')"
+                  class="neu-pill px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer select-none ${
+                    isWatching
+                      ? 'text-[#5a9100] dark:text-[#8ce000] ring-1 ring-[#76b900]/45'
+                      : ''
+                  }"
+                  aria-pressed="${isWatching}"
+                >
+                  <span>${isWatching ? '🔔' : '🔕'}</span>
+                  <span>${isWatching ? 'Watching' : 'Notify Me'}</span>
+                </button>
+
+                ${
+                  srv.effectiveInStock
+                    ? `<span class="px-3.5 py-2 rounded-xl text-xs font-extrabold tracking-wide bg-emerald-500/15 text-[#5a9100] dark:text-[#8ce000] border border-[#76b900]/40 inline-flex items-center gap-1.5 min-w-[122px] justify-center shadow-xs">
+                        <span class="w-2 h-2 rounded-full bg-[#76b900] live-pulse"></span>
+                        IN STOCK
+                      </span>`
+                    : `<span class="px-3.5 py-2 rounded-xl text-xs font-extrabold tracking-wide bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/35 inline-flex items-center gap-1.5 min-w-[122px] justify-center">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        SOLD OUT
+                      </span>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeButtonUI();
+
+      document.getElementById('origin-select').addEventListener('change', () => {
+        updateFilterPillStyles();
+        renderServers();
+      });
+
+      updateFilterPillStyles();
+      updateTimestamp();
+      renderServers();
+      startCountdownLoop();
+
+      fetchRealNvidiaStatus(false);
+      runPingTest(true);
+    });
+  </script>
+</body>
+</html>
